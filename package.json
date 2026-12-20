@@ -1,0 +1,22 @@
+{
+  "name": "bacver",
+  "version": "0.0.0",
+  "private": true,
+  "description": "bacver: backward-compatible versioning, a short spec (site build)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run test && wrangler deploy"
+  },
+  "devDependencies": {
+    "marked": "18.4.2",
+    "wrangler": "4.176.0"
+  }
+}

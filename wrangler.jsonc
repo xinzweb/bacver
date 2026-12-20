@@ -1,0 +1,15 @@
+{
+  // Static assets only: no Worker script, no server code.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bacver",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "bacver.org", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
