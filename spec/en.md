@@ -46,7 +46,7 @@ The key words "must", "must not", "should" and "may" in this document carry thei
 18. **Release 1.0.0 when the first caller relies on the project.** From then on, rules 8 to 16 apply in full.
 19. **Pre-release labels and build metadata,** if you use them, are written as in SemVer 2.0.0 and carry no extra rule here.
 
-The adding-versus-removing asymmetry is the one in a relational database. Adding a key is safe, because nothing refers to it yet. Dropping a key can cascade into everything that did. Callers hold references to your project the same way: the new thing has none, the old thing has many.
+The adding-versus-removing asymmetry is the one behind foreign keys in a relational database. Adding a key is safe, because nothing refers to it yet. Dropping a key can cascade into everything that referred to it. Callers hold references to your project the same way: the new thing has none, the old thing has many.
 
 ## FAQ
 
