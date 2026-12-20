@@ -47,7 +47,7 @@ const template = await readFile(join(root, "site", "template.html"), "utf8");
 const page = template
   .replaceAll("{{title}}", escapeHtml(title))
   .replaceAll("{{description}}", escapeHtml(summary))
-  .replace("{{content}}", body);
+  .replace("{{content}}", () => body);
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(join(dist, "spec"), { recursive: true });

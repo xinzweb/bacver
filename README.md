@@ -8,7 +8,7 @@ Site: <https://bacver.org> (once deployed).
 
 ## Read the spec
 
-The spec is one markdown file, [`spec/en.md`](spec/en.md), and it is also the home page of the site: a short summary, an introduction, 18 numbered rules, an FAQ, a comparison with SemVer 2.0.0, prior art and real examples.
+The spec is one markdown file, [`spec/en.md`](spec/en.md), and it is also the home page of the site: a short summary, an introduction, 19 numbered rules, an FAQ, a comparison with SemVer 2.0.0, prior art and real examples.
 
 ## Layout
 

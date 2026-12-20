@@ -31,7 +31,8 @@ async function idsOf(rel) {
 
 // Map a URL path to the file the asset server would serve.
 async function resolve(urlPath) {
-  const p = decodeURIComponent(urlPath);
+  let p;
+  try { p = decodeURIComponent(urlPath); } catch { return null; }
   const candidates = p.endsWith("/")
     ? [`${p}index.html`]
     : [p, `${p}.html`, `${p}/index.html`];
@@ -51,16 +52,17 @@ for (const page of pages) {
   if (/<(iframe|form)\b/i.test(html)) errors.push(`${page}: contains an iframe or form`);
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${page}: missing <title>`);
 
+  // Anything that loads from another host (stylesheet, image, media, frame) is a failure.
+  for (const m of html.matchAll(/<(?:link|img|source|video|audio|iframe|object|embed)\b[^>]*>/gi)) {
+    if (/(?:href|src)="(?:https?:)?\/\//i.test(m[0])) errors.push(`${page}: external asset in ${m[0]}`);
+  }
+
   for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const url = m[1];
-    if (/^(https?:)?\/\//.test(url)) {
-      if (/\ssrc="/.test(m[0]) || /rel="stylesheet"/.test(m.input.slice(Math.max(0, m.index - 80), m.index + m[0].length))) {
-        errors.push(`${page}: external asset ${url}`);
-      }
-      continue;
-    }
+    if (/^(https?:)?\/\//.test(url)) continue;
     if (/^(mailto:|tel:)/.test(url)) continue;
-    const [pathPart, frag] = url.split("#");
+    const [beforeFrag, frag] = url.split("#");
+    const pathPart = beforeFrag.split("?")[0];
     let target;
     if (pathPart === "") target = page;
     else {
